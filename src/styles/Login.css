@@ -1,0 +1,179 @@
+/* Login de Seguridad — mismo estilo institucional que el Preloader */
+
+/* Reutiliza .preloader-security base */
+.login-security {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Hereda el grid y scan-line de Preloader.css */
+
+.login-security-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 440px;
+  width: 100%;
+  padding: 40px 48px;
+}
+
+/* Logo */
+.login-logo {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 28px;
+}
+
+.login-ojito {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.6));
+  display: block;
+}
+
+.login-pupila {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Formulario */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.login-label {
+  color: #666666;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-family: 'Inter', system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.login-input {
+  width: 100%;
+  background: #0d0d0d;
+  border: 1px solid #2a2a2a;
+  border-top: 1px solid #333;
+  color: #ffffff;
+  font-size: 14px;
+  font-family: monospace;
+  letter-spacing: 1.5px;
+  padding: 12px 16px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-input::placeholder {
+  color: #333333;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.login-input:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.25);
+}
+
+.login-input-error {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.4) !important;
+}
+
+/* Error */
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  padding: 10px 16px;
+  color: #dc2626;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.login-error-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Botón */
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  background: #dc2626;
+  border: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.4);
+  margin-top: 4px;
+}
+
+.login-btn:hover {
+  background: #ef4444;
+  box-shadow: 0 0 32px rgba(220, 38, 38, 0.7);
+}
+
+.login-btn:active {
+  transform: scale(0.98);
+}
+
+.login-btn-icon {
+  font-size: 12px;
+  animation: blink 1.5s infinite;
+}
+
+/* Animación de shake en error */
+@keyframes loginShake {
+  0%   { transform: translateX(0); }
+  15%  { transform: translateX(-8px); }
+  30%  { transform: translateX(8px); }
+  45%  { transform: translateX(-6px); }
+  60%  { transform: translateX(6px); }
+  75%  { transform: translateX(-3px); }
+  90%  { transform: translateX(3px); }
+  100% { transform: translateX(0); }
+}
+
+.login-shake {
+  animation: loginShake 0.6s ease;
+}

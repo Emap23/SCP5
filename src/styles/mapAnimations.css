@@ -1,0 +1,143 @@
+/* Iconos de Leaflet escalables por zoom ─────────────────────────────────────
+   ZoomScaler.jsx actualiza --icon-scale en el contenedor del mapa.
+   Se escala el div interno del icon (data-zoom-icon) para no interferir
+   con el transform:translate que Leaflet usa para posicionar el marcador. */
+[data-zoom-icon] {
+  transform: scale(var(--icon-scale, 1));
+  transform-origin: bottom center;
+  transition: transform 0.2s ease;
+}
+
+/* Animaciones de iconos */
+@keyframes sir-r {
+  from {
+    background: #ef4444;
+    box-shadow: 0 0 10px #ef4444;
+  }
+  to {
+    background: #ff7070;
+    box-shadow: 0 0 20px #ef4444;
+  }
+}
+
+@keyframes sir-b {
+  from {
+    background: #3b82f6;
+    box-shadow: 0 0 10px #3b82f6;
+  }
+  to {
+    background: #60a5fa;
+    box-shadow: 0 0 20px #3b82f6;
+  }
+}
+
+@keyframes dhover {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sos {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes vwarn {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes reten-pulse {
+  from {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 12px #ef444444;
+  }
+  to {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 26px #ef444499;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* Estilos de popups de Leaflet */
+.leaflet-popup-content-wrapper {
+  background: rgba(2, 6, 15, 0.97) !important;
+  border: 1px solid #1e3a5f !important;
+  border-radius: 10px !important;
+  color: #93c5fd !important;
+  font-size: 12px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.9) !important;
+  font-family: system-ui !important;
+}
+
+.leaflet-popup-tip {
+  background: rgba(2, 6, 15, 0.97) !important;
+}
+
+.leaflet-popup-close-button {
+  color: #60a5fa !important;
+}
+
+/* Estilos de controles de zoom */
+.leaflet-control-zoom a {
+  background: rgba(2, 6, 15, 0.95) !important;
+  color: #60a5fa !important;
+  border-color: #1e3a5f !important;
+}
+
+/* Indicador de carga de rutas */
+@keyframes spin {
+  0%   { transform: rotate(0deg);   }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-routes-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
+  border: 1px solid #1a1a1a;
+  border-top: 3px solid #dc2626;
+  color: #ffffff;
+  padding: 32px 48px;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 700;
+  z-index: 2000;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Inter', system-ui, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.loading-routes-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(220, 38, 38, 0.3);
+  border-top: 3px solid #dc2626;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  flex-shrink: 0;
+}

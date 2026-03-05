@@ -1,0 +1,316 @@
+/* Preloader de Seguridad - Diseño Institucional */
+.preloader-security {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(180deg, #000000 0%, #0a0a0a 50%, #000000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Grid de fondo animado */
+.security-grid {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(220, 38, 38, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 38, 38, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridPulse 3s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.3; }
+}
+
+/* Línea de escaneo */
+.scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #dc2626 50%, 
+    transparent 100%
+  );
+  box-shadow: 0 0 20px #dc2626, 0 0 40px #dc2626;
+  opacity: 0.6;
+  pointer-events: none;
+  animation: scanLineMove 2s linear infinite;
+}
+
+@keyframes scanLineMove {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200vh); }
+}
+
+.preloader-security-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 600px;
+  padding: 40px;
+}
+
+/* Logo de seguridad con mira */
+.security-logo {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 32px;
+}
+
+.security-target {
+  filter: drop-shadow(0 0 20px rgba(220, 38, 38, 0.6));
+  animation: targetRotate 4s linear infinite;
+}
+
+@keyframes targetRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Pulsos alrededor del logo */
+.security-pulse,
+.security-pulse-delayed {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  border: 2px solid #dc2626;
+  border-radius: 50%;
+  opacity: 0;
+  animation: securityPulseAnim 3s ease-out infinite;
+}
+
+.security-pulse-delayed {
+  animation-delay: 1.5s;
+}
+
+@keyframes securityPulseAnim {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2);
+    opacity: 0;
+  }
+}
+
+/* Título */
+.security-title {
+  color: #ffffff;
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  margin: 0 0 8px;
+  font-family: 'Inter', system-ui, sans-serif;
+  text-shadow: 0 0 30px rgba(220, 38, 38, 0.5);
+}
+
+.title-number {
+  font-size: 40px;
+  color: #dc2626;
+}
+
+.security-subtitle {
+  color: #666666;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin: 0 0 48px;
+  text-transform: uppercase;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Barra de progreso */
+.security-progress-container {
+  margin-bottom: 32px;
+}
+
+.security-progress-bar {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  overflow: hidden;
+}
+
+.security-progress-fill {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: width 0.3s ease-out;
+}
+
+.progress-shimmer {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.3) 50%, 
+    transparent 100%
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 200%; }
+}
+
+.progress-grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.2) 0px,
+    rgba(0, 0, 0, 0.2) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  pointer-events: none;
+}
+
+.security-progress-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.progress-percentage {
+  color: #dc2626;
+  font-size: 24px;
+  font-weight: 900;
+  font-family: monospace;
+  letter-spacing: 2px;
+}
+
+.progress-label {
+  color: #666666;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* Texto de carga */
+.security-loading-text {
+  color: #999999;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  margin: 0 0 40px;
+  text-transform: uppercase;
+  font-family: 'Inter', system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.loading-icon {
+  color: #dc2626;
+  animation: blink 1.5s infinite;
+}
+
+/* Indicadores de sistema */
+.security-system-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.security-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.3;
+  transition: all 0.5s ease;
+}
+
+.security-indicator.security-active {
+  opacity: 1;
+}
+
+.security-indicator.security-active .indicator-svg {
+  color: #dc2626;
+  animation: indicatorPulse 2s ease-in-out infinite;
+}
+
+.indicator-svg {
+  color: #333333;
+  transition: all 0.5s ease;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+@keyframes indicatorPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px currentColor);
+  }
+  50% {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 16px currentColor);
+  }
+}
+
+.indicator-label {
+  color: #666666;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-family: 'Inter', system-ui, sans-serif;
+  text-transform: uppercase;
+}
+
+.security-indicator.security-active .indicator-label {
+  color: #dc2626;
+}
+
+/* Código de autenticación */
+.security-auth-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.auth-label {
+  color: #666666;
+  font-weight: 700;
+}
+
+.auth-code {
+  color: #dc2626;
+  font-weight: 900;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
